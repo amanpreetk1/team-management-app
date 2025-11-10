@@ -1,0 +1,105 @@
+# 🚀 Deployment Guide: Team Task Management App
+
+This guide walks through deploying the full-stack Team Task Management App, built with React.js (frontend) and Node.js + TypeScript (backend).
+
+---
+
+## 📁 Project Structure
+
+team-task-management/
+├── frontend/       # React.js client
+├── backend/        # Node.js + TypeScript API
+├── README.md       # Project overview
+└── deployment-guide.txt  # This file
+
+---
+
+## 🔧 Prerequisites
+
+- Node.js (v18+ recommended)
+- npm or yarn
+- PostgreSQL database
+- Hosting platforms (e.g., Vercel, Netlify, Render, Railway, VPS)
+
+---
+
+## 🖥️ Backend Setup
+
+1. Navigate to backend folder
+   cd backend
+
+2. Install dependencies
+   npm install
+
+3. Configure environment variables
+   Create a `.env` file based on `.env.production.example`:
+
+   DATABASE_URL=your_postgres_connection_string
+   JWT_SECRET=your_jwt_secret
+   PORT=5000
+
+4. Generate Prisma client
+   npx prisma generate
+
+5. Run database migrations
+   npx prisma migrate deploy
+
+6. Build and start the server
+   npm run build
+   npm start
+
+---
+
+## 🌐 Frontend Setup
+
+1. Navigate to frontend folder
+   cd frontend
+
+2. Install dependencies
+   npm install
+
+3. Configure environment variables
+   Create a `.env` file based on `.env.production.example`:
+
+   REACT_APP_API_URL=https://your-backend-url.com
+
+4. Build the frontend
+   npm run build
+
+This creates a `build/` folder with production-ready static files.
+
+---
+
+## 🚀 Deployment Options
+
+🔹 Backend Hosting
+- Render: Auto-deploy from GitHub, supports Node.js and PostgreSQL
+- Railway: Easy backend + database hosting
+- Heroku: Use `Procfile` and environment variables
+- VPS: Use PM2 or Docker for production
+
+🔹 Frontend Hosting
+- Vercel or Netlify: Drag-and-drop `build/` folder or connect GitHub
+- Static server: Serve `build/` using Nginx or Apache
+
+---
+
+## 🔐 Role-Based Access Summary
+
+| Role       | Users CRUD | Tasks CRUD | View Others' Tasks |
+|------------|------------|------------|---------------------|
+| Admin      | ✅ Full access | ✅ Full access | ✅ All |
+| Team Lead  | ❌ Create/Delete | ✅ Update only | ✅ Own + Users |
+| User       | ❌ | ✅ Own only | ❌ |
+
+---
+
+## 📄 API Base URL
+
+http://localhost:5000/api
+
+---
+
+## 🧾 License
+
+MIT
